@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+websockets
+opencv-python
+numpy
+ultralytics
+easyocr
+huggingface-hub
