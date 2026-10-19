@@ -12,7 +12,6 @@ import cv2
 import numpy as np
 
 # ----------------------------- SETTINGS ---------------------------------
-# sending to app.py
 SEND_TO_SERVER = True
 SERVER = os.getenv("SERVER", "http://127.0.0.1:8000")
 
