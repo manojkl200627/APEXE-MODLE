@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+opencv-python
+numpy
+ultralytics
+easyocr
+huggingface-hub
+python-socketio
