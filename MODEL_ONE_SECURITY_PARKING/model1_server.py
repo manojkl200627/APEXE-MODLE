@@ -14,7 +14,7 @@ fastapi_app = FastAPI()
 
 @fastapi_app.get("/")
 async def home():
-    return {"status": "APEXE server running"}
+    return {"status": "APEXE server model 1 running"}
 
 
 @sio.event

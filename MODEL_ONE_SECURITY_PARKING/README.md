@@ -33,3 +33,9 @@ docker run -it   --name model-one-primary-camera --device=/dev/video0:/dev/video
 docker run -it --name model-one-analyzer -e SERVER="http://<YOUR_SERVER_IP>:8880" -v $(pwd)/snapshots:/app/snapshots --restart unless-stopped model-one-analyzer
 
 docker build -f Dockerfile.analyzerModel1 -t model-one-primary-analyzer .
+
+docker run -d \
+  --name model-one-server \
+  -p 8880:8880 \
+  --restart unless-stopped \
+  model-one-server
