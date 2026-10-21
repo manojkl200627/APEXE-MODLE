@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requires.txt .
+
+RUN pip install --no-cache-dir -r requires.txt
+
+COPY serverpypy.py .
+
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8880
+
+CMD ["python", "serverpypy.py"]
