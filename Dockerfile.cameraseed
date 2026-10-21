@@ -1,6 +1,20 @@
+
 FROM python:3.11-slim
+
 WORKDIR /app
-COPY require.txt .
-RUN pip install --no-cache-dir --default-timeout=1000 --retries=10 -r require.txt
+
+RUN apt-get update && apt-get install -y \
+    libxcb1 \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirec.txt .
+
+RUN pip install --no-cache-dir -r requirec.txt
+
 COPY camera_seed.py .
+
+ENV PYTHONUNBUFFERED=1
+
 CMD ["python", "-u", "camera_seed.py"]

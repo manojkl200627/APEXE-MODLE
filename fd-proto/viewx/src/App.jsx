@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 
-const SERVER = import.meta.env?.VITE_SERVER || "http://127.0.0.1:8000";
+const SERVER = import.meta.env?.VITE_SERVER || "http://127.0.0.1:8880";
 
 // Socket.IO event names (must match the Python files)
 const EVENT_VIDEO_FRAME = "model1_video_frame"; // live camera frames

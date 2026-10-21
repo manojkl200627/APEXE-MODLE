@@ -1,0 +1,6 @@
+numpy<2
+opencv-python-headless>=4.9.0.80
+python-socketio[client]>=5.11.0
+ultralytics
+huggingface_hub
+easyocr

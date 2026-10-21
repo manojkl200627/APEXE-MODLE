@@ -4,7 +4,7 @@
 * python3 -m pip install fastapi uvicorn psutil requests --break-system-packages
 
 
-docker build -f Dockerfile.testserver -t primary-test-server .
+docker build -f Dockerfile.cameraseed -t model-one-primary-camera .
 docker build -f Dockerfile.testserver -t work-proxy-primary-test-server .
 docker build -f Dockerfile.testsender -t primary-test-sender .
 docker build -f Dockerfile.testsender -t work-proxy-primary-test-sender .
@@ -18,3 +18,18 @@ docker run -d   --name primary-server   --network test-apex-network   -p 9990:99
 
 sudo apt update
 sudo apt install gnome-terminal
+
+
+
+
+
+
+
+docker run -it --device=/dev/video0:/dev/video0 -e SERVER="http://<YOUR_SERVER_IP>:8880" camera-seed
+
+
+docker run -it   --name model-one-primary-camera --device=/dev/video0:/dev/video0  --restart unless-stopped  model-one-primary-camera
+
+docker run -it --name model-one-analyzer -e SERVER="http://<YOUR_SERVER_IP>:8880" -v $(pwd)/snapshots:/app/snapshots --restart unless-stopped model-one-analyzer
+
+docker build -f Dockerfile.analyzerModel1 -t model-one-primary-analyzer .
