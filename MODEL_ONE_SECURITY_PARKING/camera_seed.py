@@ -14,12 +14,32 @@ SEND_WIDTH = 960
 SEND_QUALITY = 70
 SNAPSHOT_QUALITY = 95
 
+
+
+
+
+
+
+
+
 sio = socketio.Client(reconnection=True)
 _frame_lock = threading.Lock()
 _latest_frame = None
 _last_queued = 0.0
 _snapshot_queue = queue.Queue(maxsize=5)
 _stop = threading.Event()
+
+
+
+
+
+
+
+
+
+
+
+
 
 @sio.event
 def connect():
