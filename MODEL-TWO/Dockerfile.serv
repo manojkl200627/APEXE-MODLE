@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+WORKDIR /app
+
+COPY requireserver.txt .
+# pyttsx3 needs a sound device, which a container doesn't have -> skip it
+RUN grep -v pyttsx3 requireserver.txt > req.txt && pip install --no-cache-dir -r req.txt
+
+COPY modeltwoserver.py .
+EXPOSE 7770
+CMD ["python", "modeltwoserver.py"]

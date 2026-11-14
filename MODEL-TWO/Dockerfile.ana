@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+WORKDIR /app
+
+# build tools for dlib (face_recognition) + libs for OpenCV
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake libopenblas-dev liblapack-dev libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requireana.txt .
+# CPU-only torch keeps the image much smaller
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requireana.txt
+
+# download the YOLO weights at build time
+RUN python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+
+COPY modeltwoanalyzer.py .
+
+CMD ["python", "modeltwoanalyzer.py"]
