@@ -1,0 +1,7 @@
+ultralytics>=8.3
+rfdetr
+opencv-python>=4.9
+numpy>=1.26
+pillow
+python-socketio[client]>=5.11
+websocket-client>=1.7

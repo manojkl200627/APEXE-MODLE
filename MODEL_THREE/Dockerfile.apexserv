@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+WORKDIR /app
+
+COPY requireapexserver.txt .
+RUN pip install --no-cache-dir -r requireapexserver.txt
+
+COPY apexserver.py .
+
+# winsound (Windows only) is unavailable in a container -> buzzer is printed.
+# For a real beep, run apexserver.py directly on Windows.
+ENV PYTHONUNBUFFERED=1
+EXPOSE 6660
+CMD ["python", "-u", "apexserver.py"]

@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libxcb1 \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requireapexcam.txt .
+
+RUN pip install --no-cache-dir -r requireapexcam.txt
+
+COPY apexcamera.py .
+
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python", "-u", "apexcamera.py"]
