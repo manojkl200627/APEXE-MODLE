@@ -1,4 +1,7 @@
-docker build -f Dockerfile.servvvv -t model-three-primary-server .
+docker build -f Dockerfile.apexcam -t model-three-primary-camera .
+docker build -f Dockerfile.apexserv -t model-three-primary-server .
+docker build -f Dockerfile.apexana -t model-three-primary-analyzer .
+docker build -f Dockerfile.apexana -t model-three-proxy-one-analyzer .
 
 docker run -d --name model-three-primary-server -p 6660:6660 --restart unless-stopped model-three-primary-server
 
